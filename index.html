@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Early Bird - First Consignment Supply Platform | India's B2B Platform</title>
+    <!-- Primary Meta Tags -->
+    <meta name="description"
+        content="India's Largest eB2B Platform for Small Business Owners. Get your first order at 50% price.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://earlybird.com/">
+    <meta property="og:title" content="Early Bird - First Consignment Supply Platform">
+    <meta property="og:description"
+        content="Start your business with zero risk. 50% discount on the first consignment.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Early Bird - B2B Retail Revolution">
+    <meta property="twitter:description"
+        content="Empowering Bharat's retail ecosystem with direct manufacturer access.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="http://localhost:5000">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2230%22 fill=%22url(%23g)%22/><defs><linearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%22 y2=%22100%22><stop offset=%220%25%22 style=%22stop-color:%236366F1%22/><stop offset=%22100%22 style=%22stop-color:%23F59E0B%22/></linearGradient></defs><text y=%22.75em%22 x=%22.15em%22 font-size=%2260%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22>EB</text></svg>">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(rgba(2, 6, 23, 0.8), rgba(2, 6, 23, 0.8)),
+                radial-gradient(circle at 0% 0%, rgba(67, 56, 202, 0.5) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.4) 0%, transparent 50%),
+                url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gradient-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .hover-scale {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hover-scale:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .bento-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .floating-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-backdrop {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+        }
+
+        .video-showcase {
+            background:
+                radial-gradient(circle at top right, rgba(249, 115, 22, 0.12), transparent 30%),
+                linear-gradient(145deg, rgba(17, 32, 68, 0.98), rgba(29, 78, 216, 0.92));
+            border-radius: 32px;
+            padding: 32px;
+            box-shadow: 0 28px 60px -30px rgba(17, 32, 68, 0.45);
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-showcase::after {
+            content: "";
+            position: absolute;
+            inset: auto -80px -80px auto;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.25), transparent 68%);
+            pointer-events: none;
+        }
+
+        .youtube-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 28px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.92));
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 26px 44px -28px rgba(15, 23, 42, 0.8);
+        }
+
+        .youtube-frame iframe,
+        .youtube-frame .youtube-fallback {
+            width: 100%;
+            height: 100%;
+        }
+
+        .youtube-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 28px;
+            gap: 14px;
+            color: #e2e8f0;
+        }
+
+        .youtube-stat {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            padding: 18px 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+        }
+
+        .chat-toggle {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #F97316, #EA580C);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 360px;
+            height: 500px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #f1f5f9;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #1E293B, #0F172A);
+            color: white;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: #F97316;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.bot {
+            background: white;
+            color: #1e293b;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chat-input-area {
+            padding: 12px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 8px 16px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: #F97316;
+        }
+
+        .chat-send {
+            background: #F97316;
+            border: none;
+            border-radius: 24px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            transition: background 0.2s;
+        }
+
+        .chat-send:hover {
+            background: #EA580C;
+        }
+
+        /* Terms & Privacy Content Styles */
+        .legal-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .legal-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #F97316;
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-section p,
+        .legal-section li {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #374151;
+        }
+
+        .legal-section ul {
+            list-style-type: disc;
+            margin-left: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .legal-section li {
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 w-full z-50 transition-shadow duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="ri-shining-2-fill text-4xl brand-logo-icon"></i>
+                <span class="text-2xl font-bold text-blue-900">Early<span class="text-orange-500">Bird</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-700 hover:text-orange-500 transition">Home</a>
+                <a href="#how-it-works" class="text-gray-700 hover:text-orange-500 transition">How It Works</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-orange-500 transition">Success Stories</a>
+                <a href="#pricing" class="text-gray-700 hover:text-orange-500 transition">Pricing</a>
+            </div>
+            <div class="space-x-3">
+                <button onclick="openLoginModal()"
+                    class="px-5 py-2 text-orange-600 font-semibold hover:bg-orange-50 rounded-lg transition">
+                    Business Login
+                </button>
+                <button onclick="openRegisterModal()"
+                    class="px-5 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-lg hover:shadow-lg transition transform hover:scale-105">
+                    Register Free <i class="ri-arrow-right-line ml-1"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white pt-32 pb-20">
+        <div class="container mx-auto px-4 text-center fade-in">
+            <i class="ri-shining-2-fill text-7xl mb-6 inline-block floating-icon brand-logo-icon"></i>
+            <h1 class="text-5xl md:text-6xl font-bold mb-4">First Order at <span class="text-orange-300">50%
+                    Price</span></h1>
+            <p class="text-xl md:text-2xl mb-6">Zero Risk for Your Business - Try Before You Commit</p>
+            <p class="text-lg mb-8">India's Largest eB2B Platform for Small Business Owners</p>
+            <div class="space-x-4">
+                <button onclick="openRegisterModal()"
+                    class="px-8 py-3 bg-orange-500 text-white rounded-lg text-lg font-semibold hover:bg-orange-600 transition transform hover:scale-105">
+                    Register Today! <i class="ri-arrow-right-line ml-2"></i>
+                </button>
+                <button onclick="document.getElementById('about-platform').scrollIntoView({behavior: 'smooth'})"
+                    class="px-8 py-3 bg-white text-blue-900 rounded-lg text-lg font-semibold hover:bg-gray-100 transition">
+                    <i class="ri-information-line mr-2"></i>Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-blue-900 mb-12">How Early Bird Works</h2>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center p-8 bento-glass hover-scale group">
+                    <div
+                        class="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden border-2 border-orange-200 shadow-md">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=200"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Approach">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">1. Approach</h3>
+                    <p class="text-gray-600">Connect with retail partners across India</p>
+                </div>
+                <div class="text-center p-8 bento-glass hover-scale group">
+                    <div
+                        class="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden border-2 border-orange-200 shadow-md">
+                        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=200"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Offer">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">2. Offer</h3>
+                    <p class="text-gray-600">50% discount on the first consignment</p>
+                </div>
+                <div class="text-center p-8 bento-glass hover-scale group">
+                    <div
+                        class="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden border-2 border-orange-200 shadow-md">
+                        <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&q=80&w=200"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Sell">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">3. Sell</h3>
+                    <p class="text-gray-600">Direct-to-customer retail success</p>
+                </div>
+                <div class="text-center p-8 bento-glass hover-scale group">
+                    <div
+                        class="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden border-2 border-orange-200 shadow-md">
+                        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=200"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="Reorder">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">4. Reorder</h3>
+                    <p class="text-gray-600">Scale up with wholesale restocks</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Highlights Section -->
+    <section id="highlights" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto bento-glass p-8 md:p-12 flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <h2 class="text-4xl font-bold text-blue-900 mb-6">The <span class="text-orange-500">Early
+                            Bird</span> Consignment Advantage</h2>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        Our unique supply model is designed specifically for Bharat's retail ecosystem. We help you
+                        digitize your supply chain while providing the inventory you need to grow without the
+                        traditional financial burden.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white/50 p-4 rounded-2xl border border-white/40 shadow-sm"><i
+                                class="ri-shield-check-line text-3xl text-orange-500 mb-2"></i>
+                            <h4 class="font-bold text-blue-900">Zero Risk Entry</h4>
+                            <p class="text-sm text-gray-600">Test new products with 50% discount on first batch.</p>
+                        </div>
+                        <div class="bg-white/50 p-4 rounded-2xl border border-white/40 shadow-sm"><i
+                                class="ri-truck-line text-3xl text-orange-500 mb-2"></i>
+                            <h4 class="font-bold text-blue-900">Fast Doorstep Delivery</h4>
+                            <p class="text-sm text-gray-600">Efficient logistics across India.</p>
+                        </div>
+                        <div class="bg-white/50 p-4 rounded-2xl border border-white/40 shadow-sm"><i
+                                class="ri-bar-chart-box-line text-3xl text-orange-500 mb-2"></i>
+                            <h4 class="font-bold text-blue-900">Smart Insights</h4>
+                            <p class="text-sm text-gray-600">Digital dashboard to track spending trends.</p>
+                        </div>
+                        <div class="bg-white/50 p-4 rounded-2xl border border-white/40 shadow-sm"><i
+                                class="ri-customer-service-2-line text-3xl text-orange-500 mb-2"></i>
+                            <h4 class="font-bold text-blue-900">Dedicated Support</h4>
+                            <p class="text-sm text-gray-600">24/7 assistance for all inquiries.</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="lg:w-1/2 w-full h-[400px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white relative group">
+                    <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&q=80&w=800"
+                        alt="B2B Business Growth"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent flex items-end p-8">
+                        <p class="text-white font-bold text-xl">Empowering Small Businesses to Scale Faster.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed About Section -->
+    <section id="about-platform" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">Empowering the Heart of <span
+                        class="text-orange-500">Bharat's Retail</span></h2>
+                <p class="text-gray-600">Early Bird isn't just a supply platform; it's a digital transformation partner
+                    for millions of small-scale retailers across India.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-3xl bg-blue-50 border border-blue-100">
+                    <div class="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center mb-6"><i
+                            class="ri-bubble-chart-line text-2xl text-white"></i></div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">Direct-to-Manufacturer</h3>
+                    <p class="text-gray-600 text-sm">We bypass multiple layers of distributors to bring products
+                        directly from manufacturers to your shop.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-orange-50 border border-orange-100">
+                    <div class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center mb-6"><i
+                            class="ri-shield-flash-line text-2xl text-white"></i></div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">Standardized Quality</h3>
+                    <p class="text-gray-600 text-sm">Every product undergoes rigorous "Early Bird Quality Check" before
+                        reaching your doorstep.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-indigo-50 border border-indigo-100">
+                    <div class="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center mb-6"><i
+                            class="ri-line-chart-line text-2xl text-white"></i></div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">Digital Growth Tools</h3>
+                    <p class="text-gray-600 text-sm">Powerful dashboard to analyze selling trends and make smart
+                        inventory decisions.</p>
+                </div>
+            </div>
+            <div
+                class="mt-16 p-8 rounded-3xl bg-gradient-to-r from-blue-900 to-indigo-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <h4 class="text-2xl font-bold mb-2">Ready to modernize your supply chain?</h4>
+                    <p class="opacity-80">Join 50,000+ verified retailers already growing with Early Bird.</p>
+                </div>
+                <button onclick="openRegisterModal()"
+                    class="whitespace-nowrap px-8 py-3 bg-orange-500 hover:bg-orange-600 rounded-xl font-bold transition">Get
+                    Started Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Table -->
+    <section id="pricing" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-blue-900 mb-12">Pricing Comparison</h2>
+            <div class="overflow-x-auto bento-glass p-1">
+                <table class="w-full bg-white/50 rounded-2xl overflow-hidden">
+                    <thead class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white">
+                        <tr>
+                            <th class="px-6 py-5 text-left">Category</th>
+                            <th class="px-6 py-4 text-left">Market Price</th>
+                            <th class="px-6 py-4 text-left">Wholesale Price</th>
+                            <th class="px-6 py-4 text-left bg-orange-500">Early Bird First Order</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pricing-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories (Testimonials) Section -->
+    <section id="testimonials" class="py-20 bg-[linear-gradient(180deg,#fff8ee_0%,#fff_100%)]">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-blue-900 mb-4">Retailer Success Stories</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Join thousands of business owners who scaled
+                their shops using our unique consignment model.</p>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Testimonial 1 -->
+                <div class="bento-glass p-8 hover-scale">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
+                            class="w-14 h-14 rounded-full object-cover border-2 border-orange-500" alt="Retailer">
+                        <div>
+                            <h4 class="font-bold text-blue-900">Rajesh Kumar</h4>
+                            <p class="text-xs text-orange-600">Kirana Store Owner, Jaipur</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"The 50% discount on my first order allowed me to stock premium
+                        snacks I previously couldn't afford. My sales increased by 30% in the first month alone!"</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bento-glass p-8 hover-scale">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop"
+                            class="w-14 h-14 rounded-full object-cover border-2 border-orange-500" alt="Retailer">
+                        <div>
+                            <h4 class="font-bold text-blue-900">Anjali Sharma</h4>
+                            <p class="text-xs text-orange-600">Boutique Owner, Pune</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"I was hesitant to try new clothing lines, but Early Bird's
+                        zero-risk entry made it easy. The digital dashboard helps me track what my customers actually
+                        love."</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bento-glass p-8 hover-scale">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop"
+                            class="w-14 h-14 rounded-full object-cover border-2 border-orange-500" alt="Retailer">
+                        <div>
+                            <h4 class="font-bold text-blue-900">Vikram Singh</h4>
+                            <p class="text-xs text-orange-600">Electronics Dealer, Indore</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Direct access to manufacturers through Early Bird has improved my
+                        margins significantly. The delivery is always on time, which is crucial for my business."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="bg-orange-50 py-16">
+        <div class="container mx-auto px-4 text-center"><i class="ri-star-fill text-5xl text-orange-500 mb-4"></i>
+            <p class="text-2xl font-semibold text-blue-900 mb-4">Trusted by Millions of Small Businesses Across Bharat
+            </p>
+            <p class="text-gray-700 text-lg">Order a wide range of high-quality products, trusted brands, and seamless
+                delivery — all in one platform</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center flex-wrap">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0"><i
+                        class="ri-shining-2-fill text-4xl brand-logo-icon"></i><span
+                        class="text-2xl font-bold">Early<span class="text-orange-400">Bird</span></span></div>
+                <div class="flex space-x-4 mb-4 md:mb-0"><a id="footerFacebookLink" href="#" target="_blank"
+                        class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-orange-500"><i
+                            class="ri-facebook-fill text-xl"></i></a><a id="footerTwitterLink" href="#" target="_blank"
+                        class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-orange-500"><i
+                            class="ri-twitter-x-fill text-xl"></i></a><a id="footerInstagramLink" href="#"
+                        target="_blank"
+                        class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-orange-500"><i
+                            class="ri-instagram-line text-xl"></i></a><a id="footerYoutubeLink" href="#" target="_blank"
+                        class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-orange-500"><i
+                            class="ri-youtube-fill text-xl"></i></a><a id="footerLinkedinLink" href="#" target="_blank"
+                        class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-orange-500"><i
+                            class="ri-linkedin-box-fill text-xl"></i></a><a id="footerGithubLink" href="#"
+                        target="_blank"
+                        class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-orange-500"><i
+                            class="ri-github-fill text-xl"></i></a></div>
+                <div class="flex space-x-4"><a href="https://play.google.com/store" target="_blank"
+                        class="flex items-center bg-black text-white px-4 py-2 rounded-xl hover:bg-gray-800 transition"><i
+                            class="ri-google-play-fill text-2xl mr-2"></i>
+                        <div>
+                            <p class="text-[10px] uppercase leading-tight">Get it on</p>
+                            <p class="text-sm font-bold">Google Play</p>
+                        </div>
+                    </a><a href="https://www.apple.com/app-store/" target="_blank"
+                        class="flex items-center bg-black text-white px-4 py-2 rounded-xl hover:bg-gray-800 transition"><i
+                            class="ri-apple-fill text-2xl mr-2"></i>
+                        <div>
+                            <p class="text-[10px] uppercase leading-tight">Download on the</p>
+                            <p class="text-sm font-bold">App Store</p>
+                        </div>
+                    </a></div>
+            </div>
+            <div
+                class="border-t border-blue-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-400">
+                <p>© 2025 Early Bird. Empowering Bharat's Retailers with Digital Supply Chain Solutions.</p>
+                <div class="space-x-6"><a href="javascript:void(0)" onclick="openTermsModal()"
+                        class="hover:text-orange-400 transition text-sm">Terms & Conditions</a><a
+                        href="javascript:void(0)" onclick="openPrivacyModal()"
+                        class="hover:text-orange-400 transition text-sm">Privacy</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Registration Modal (simplified) -->
+    <div id="registerModal" class="fixed inset-0 hidden items-center justify-center z-[1000]">
+        <div class="absolute inset-0 modal-backdrop" onclick="closeRegisterModal()"></div>
+        <div class="relative bg-white rounded-2xl max-w-md w-full mx-4 p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-blue-900">Register Business</h2><button
+                    onclick="closeRegisterModal()"><i class="ri-close-line text-2xl"></i></button>
+            </div>
+            <form onsubmit="handleRegister(event)">
+                <div class="mb-3"><input type="text" id="regFullName" placeholder="Full Name"
+                        class="w-full px-4 py-3 border rounded-xl" required></div>
+                <div class="mb-3"><input type="email" id="regEmail" placeholder="Email"
+                        class="w-full px-4 py-3 border rounded-xl" required></div>
+                <div class="mb-3"><input type="tel" id="regPhone" placeholder="Phone"
+                        class="w-full px-4 py-3 border rounded-xl" required></div>
+                <div class="mb-3"><input type="text" id="regBusinessName" placeholder="Business Name"
+                        class="w-full px-4 py-3 border rounded-xl" required></div>
+                <div class="mb-4"><input type="password" id="regPassword" placeholder="Password (min 6)"
+                        class="w-full px-4 py-3 border rounded-xl" required></div><button type="submit"
+                    class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 rounded-xl font-semibold">Register
+                    & Get 50% OFF</button>
+            </form>
+            <p class="text-center text-gray-600 mt-4 text-sm">Already have an account? <button
+                    onclick="closeRegisterModal(); openLoginModal()"
+                    class="text-orange-500 font-semibold">Login</button></p>
+        </div>
+    </div>
+
+    <div id="loginModal" class="fixed inset-0 hidden items-center justify-center z-[1000]">
+        <div class="absolute inset-0 modal-backdrop" onclick="closeLoginModal()"></div>
+        <div class="relative bg-white rounded-2xl max-w-md w-full mx-4 p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-blue-900">Welcome Back</h2><button onclick="closeLoginModal()"><i
+                        class="ri-close-line text-2xl"></i></button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-3"><input type="email" id="loginEmail" placeholder="Email"
+                        class="w-full px-4 py-3 border rounded-xl" required></div>
+                <div class="mb-4"><input type="password" id="loginPassword" placeholder="Password"
+                        class="w-full px-4 py-3 border rounded-xl" required></div><button type="submit"
+                    class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 rounded-xl font-semibold">Login</button>
+            </form>
+            <p class="text-center text-gray-600 mt-4 text-sm">New user? <button
+                    onclick="closeLoginModal(); openRegisterModal()" class="text-orange-500 font-semibold">Register
+                    Free</button></p>
+        </div>
+    </div>
+
+    <!-- Enhanced Terms & Conditions Modal -->
+    <div id="termsModal" class="fixed inset-0 hidden items-center justify-center z-[1100]">
+        <div class="absolute inset-0 modal-backdrop" onclick="closeTermsModal()"></div>
+        <div
+            class="relative bg-white rounded-2xl max-w-3xl w-full mx-4 max-h-[85vh] overflow-hidden shadow-2xl flex flex-col">
+            <div
+                class="px-6 py-4 border-b flex justify-between items-center bg-gradient-to-r from-blue-900 to-indigo-900 text-white">
+                <h2 class="text-xl font-bold">Terms and Conditions</h2>
+                <button onclick="closeTermsModal()" class="text-white/80 hover:text-white"><i
+                        class="ri-close-line text-2xl"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto text-gray-700">
+                <p class="text-sm text-gray-500 mb-4 italic">Last Updated: January 15, 2025</p>
+
+                <div class="legal-section">
+                    <h3>1. Acceptance of Terms</h3>
+                    <p>By registering an account with Early Bird, you agree to be bound by these terms and conditions.
+                        Our platform is designed exclusively for business-to-business (B2B) transactions within India.
+                        If you do not agree with any part of these terms, please do not use our services.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>2. Business Verification & Eligibility</h3>
+                    <p>Users must provide accurate and complete business information including valid GST number (if
+                        applicable), PAN card, and business address proof. Early Bird reserves the right to verify
+                        business credentials through third-party services. Mobile number verification via OTP is
+                        mandatory for account security. You must be at least 18 years old and have the legal authority
+                        to enter into contracts on behalf of your business.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>3. First Order Consignment Offer (50% Discount)</h3>
+                    <p>The "50% Price" offer is a one-time promotional benefit applicable only to a user's first
+                        consignment order. This discount applies to the Early Bird wholesale price and cannot be
+                        combined with any other offers. The discount is automatically applied during checkout for
+                        eligible first-time orders. Early Bird reserves the right to withdraw or modify this offer at
+                        any time without prior notice.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>4. Consignment Supply Model</h3>
+                    <p>Under our consignment supply model, Early Bird provides products to help you test local market
+                        demand with reduced financial risk. "Try Before You Commit" implies that Early Bird offers a
+                        low-entry cost for the first batch; however, business owners are solely responsible for local
+                        sales, storage safety, and compliance with local regulations. Products remain the property of
+                        Early Bird until full payment is received for non-first orders.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>5. Pricing & Payment Terms</h3>
+                    <p>All prices are listed in Indian Rupees (₹) and are exclusive of applicable taxes (GST, shipping,
+                        handling). Wholesale prices are determined based on bulk supply standards and order volume.
+                        Payments must be made in full before order processing. Accepted payment methods include UPI,
+                        credit/debit cards, net banking, and NEFT/RTGS transfers. Early Bird reserves the right to
+                        adjust pricing based on market fluctuations or supply chain changes with 7 days' notice.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>6. Order Processing & Delivery</h3>
+                    <p>Orders are typically processed within 24-48 hours of payment confirmation. Delivery timelines:
+                        Metro cities (3-5 business days), Tier-2/3 cities (5-7 business days), Rural areas (7-10
+                        business days). Delivery estimates are subject to logistics partner performance and unforeseen
+                        circumstances. Risk of loss passes to you upon delivery.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>7. Returns, Refunds & Cancellation</h3>
+                    <p>Returns accepted only for:</p>
+                    <ul>
+                        <li>Damaged products (report within 48 hours of delivery with photo/video evidence)</li>
+                        <li>Expired products (report before expiry date)</li>
+                        <li>Wrong products shipped (report within 48 hours)</li>
+                    </ul>
+                    <p>Refunds processed within 7-10 business days after quality verification. Cancellations allowed
+                        within 6 hours of order placement. No returns accepted for perishable goods, opened products, or
+                        custom orders.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>8. User Conduct & Prohibited Activities</h3>
+                    <p>You agree not to:</p>
+                    <ul>
+                        <li>Resell products on competing platforms or marketplaces</li>
+                        <li>Misrepresent your business identity or provide false information</li>
+                        <li>Attempt to reverse engineer our platform or extract data without permission</li>
+                        <li>Use the platform for any illegal or unauthorized purpose</li>
+                        <li>Harass support staff or other users</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h3>9. Intellectual Property</h3>
+                    <p>All content on the Early Bird platform including logos, trademarks, product images, descriptions,
+                        and software is the property of Early Bird or its licensors. You may not copy, reproduce,
+                        distribute, or create derivative works without explicit written permission.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>10. Limitation of Liability</h3>
+                    <p>To the maximum extent permitted by law, Early Bird shall not be liable for any indirect,
+                        incidental, special, consequential, or punitive damages arising from your use of the platform.
+                        Our total liability shall not exceed the amount paid by you for the specific order giving rise
+                        to the claim.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>11. Termination of Account</h3>
+                    <p>Early Bird reserves the right to suspend or terminate accounts that:</p>
+                    <ul>
+                        <li>Provide fraudulent information during registration</li>
+                        <li>Engage in practices that harm platform integrity</li>
+                        <li>Violate these terms repeatedly</li>
+                        <li>Remain inactive for more than 12 months</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h3>12. Dispute Resolution & Governing Law</h3>
+                    <p>These terms are governed by the laws of India. Any disputes arising shall be subject to the
+                        exclusive jurisdiction of courts in Mumbai, Maharashtra. Users agree to attempt informal
+                        resolution before filing legal proceedings.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>13. Modifications to Terms</h3>
+                    <p>Early Bird may update these terms periodically. Registered users will be notified via email of
+                        significant changes. Continued use of the platform constitutes acceptance of modified terms.</p>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t bg-gray-50 text-right">
+                <button onclick="closeTermsModal()"
+                    class="px-6 py-2 bg-blue-900 text-white rounded-lg font-semibold hover:bg-blue-800 transition">I
+                    Agree & Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Privacy Policy Modal -->
+    <div id="privacyModal" class="fixed inset-0 hidden items-center justify-center z-[1100]">
+        <div class="absolute inset-0 modal-backdrop" onclick="closePrivacyModal()"></div>
+        <div
+            class="relative bg-white rounded-2xl max-w-3xl w-full mx-4 max-h-[85vh] overflow-hidden shadow-2xl flex flex-col">
+            <div
+                class="px-6 py-4 border-b flex justify-between items-center bg-gradient-to-r from-blue-900 to-indigo-900 text-white">
+                <h2 class="text-xl font-bold">Privacy Policy</h2>
+                <button onclick="closePrivacyModal()" class="text-white/80 hover:text-white"><i
+                        class="ri-close-line text-2xl"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto text-gray-700">
+                <p class="text-sm text-gray-500 mb-4 italic">Last Updated: January 15, 2025</p>
+
+                <div class="legal-section">
+                    <h3>1. Information We Collect</h3>
+                    <p>To provide our B2B services, we collect professional information including your <strong>Full
+                            Name, Email Address, and Mobile Number</strong>. We also collect business-specific data such
+                        as <strong>Business Name, GST Number, PAN Card, Business Address, Years in Business, and Udyam
+                            Registration numbers</strong> to facilitate legal B2B transactions in India. Additionally,
+                        we collect usage data including IP addresses, browser type, device information, and browsing
+                        patterns to improve our services.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>2. How We Use Your Data</h3>
+                    <p>Your information is used to:</p>
+                    <ul>
+                        <li>Verify your identity via OTP (One-Time Password) for secure access</li>
+                        <li>Process and deliver your consignment orders</li>
+                        <li>Determine eligibility for the 50% "First Order" discount</li>
+                        <li>Provide business analytics and spending trends within your dashboard</li>
+                        <li>Communicate important updates, offers, and service notifications</li>
+                        <li>Comply with legal and regulatory requirements including GST reporting</li>
+                        <li>Prevent fraud and unauthorized transactions</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h3>3. Data Security & Protection</h3>
+                    <p>Early Bird implements industry-standard security measures including:</p>
+                    <ul>
+                        <li>256-bit SSL encryption for all data transmission</li>
+                        <li>Bcrypt password hashing (never stored in plain text)</li>
+                        <li>Regular security audits and vulnerability assessments</li>
+                        <li>Access controls and authentication protocols</li>
+                        <li>Secure cloud infrastructure with 24/7 monitoring</li>
+                    </ul>
+                    <p>Your passwords are never stored in plain text. We use secure session tokens stored in
+                        localStorage for authentication persistence.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>4. Data Retention</h3>
+                    <p>We retain your personal and business data for as long as your account is active. After account
+                        deletion, we retain certain information for:</p>
+                    <ul>
+                        <li>Tax and regulatory compliance: 7 years as per Indian law</li>
+                        <li>Transaction records: 5 years</li>
+                        <li>Communication logs: 2 years</li>
+                        <li>Analytics data: 1 year (anonymized)</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h3>5. Third-Party Data Sharing</h3>
+                    <p>We do NOT sell your business data to third parties. We share necessary information only with:</p>
+                    <ul>
+                        <li><strong>Logistics Partners:</strong> Delivery addresses, contact numbers, order details for
+                            shipment fulfillment</li>
+                        <li><strong>Payment Processors:</strong> Transaction information (Razorpay, Cashfree, bank
+                            partners)</li>
+                        <li><strong>Government Authorities:</strong> When required for GST compliance, legal
+                            investigations, or court orders</li>
+                        <li><strong>Service Providers:</strong> Cloud hosting, analytics, customer support tools (bound
+                            by confidentiality agreements)</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h3>6. Cookies and Tracking Technologies</h3>
+                    <p>Our platform uses essential and functional cookies to:</p>
+                    <ul>
+                        <li>Remember your login session and preferences</li>
+                        <li>Maintain shopping cart items across sessions</li>
+                        <li>Analyze website traffic and user behavior (anonymized)</li>
+                        <li>Prevent security threats and fraudulent activities</li>
+                    </ul>
+                    <p>You can disable cookies in your browser settings, but this may affect platform functionality.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>7. Your Rights as a User</h3>
+                    <p>Under Indian IT Act and DPDP Bill principles, you have the right to:</p>
+                    <ul>
+                        <li><strong>Access:</strong> View all personal and business data we hold about you via your
+                            dashboard</li>
+                        <li><strong>Rectification:</strong> Correct inaccurate or incomplete information</li>
+                        <li><strong>Erasure:</strong> Request deletion of your account and associated data (subject to
+                            legal retention)</li>
+                        <li><strong>Portability:</strong> Request a copy of your data in machine-readable format</li>
+                        <li><strong>Withdraw Consent:</strong> Opt out of marketing communications at any time</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h3>8. Children's Privacy</h3>
+                    <p>Our services are strictly for business use and are not directed to individuals under 18 years of
+                        age. We do not knowingly collect personal information from minors. If you believe we have
+                        inadvertently collected such information, please contact us immediately.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>9. International Data Transfers</h3>
+                    <p>All user data is stored on servers located within India. We do not transfer personal data outside
+                        India except when required for payment processing (which may involve international payment
+                        networks), in compliance with applicable laws.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>10. Breach Notification</h3>
+                    <p>In the event of a data breach affecting your personal or business information, we will notify
+                        affected users within 72 hours of discovery via email and dashboard notification, as required by
+                        applicable laws.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>11. Contact Information</h3>
+                    <p>For privacy-related inquiries, data requests, or concerns, contact our Data Protection Officer:
+                    </p>
+                    <p><strong>Email:</strong> privacy@earlybird.com<br><strong>Phone:</strong> +91
+                        1800-123-4567<br><strong>Address:</strong> Early Bird Technologies Pvt Ltd, 4th Floor, Business
+                        Tower, Andheri East, Mumbai - 400093</p>
+                </div>
+
+                <div class="legal-section">
+                    <h3>12. Updates to Privacy Policy</h3>
+                    <p>We may update this Privacy Policy as our services evolve. Registered business partners will be
+                        notified of significant changes via the email address associated with their account. Continued
+                        use of the platform after changes constitutes acceptance of the updated policy.</p>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t bg-gray-50 text-right">
+                <button onclick="closePrivacyModal()"
+                    class="px-6 py-2 bg-blue-900 text-white rounded-lg font-semibold hover:bg-blue-800 transition">Close
+                    & Acknowledge</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Component -->
+    <div class="chatbot-container">
+        <div id="chatToggle" class="chat-toggle"><i class="ri-chat-3-line text-2xl text-white"></i></div>
+        <div id="chatWindow" class="chat-window" style="display: none;">
+            <div class="chat-header">
+                <div><i class="ri-robot-line"></i> EarlyBird Assistant</div><button id="closeChat"
+                    class="text-white/80"><i class="ri-close-line text-xl"></i></button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot">👋 Hi! I'm your EarlyBird assistant. Need help with products, orders, or
+                    support? Just ask!</div>
+            </div>
+            <div class="chat-input-area"><input type="text" id="chatInput" placeholder="Ask me..."
+                    class="chat-input"><button id="sendChat" class="chat-send"><i
+                        class="ri-send-plane-fill"></i></button></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = (window.location.protocol === 'file:' || window.location.hostname === 'localhost') ? 'http://localhost:5000/api' : '/api';
+        const YOUTUBE_CONFIG = { videoId: 'tgbNymZ7vqY', channelUrl: 'https://www.youtube.com/@EarlyBirdPlatform' };
+        const SOCIAL_LINKS = { facebook: 'https://www.facebook.com/', twitter: 'https://x.com/', instagram: 'https://www.instagram.com/', youtube: YOUTUBE_CONFIG.channelUrl, linkedin: 'https://www.linkedin.com/', github: 'https://github.com/' };
+        const AUTH_STORAGE_KEYS = { token: 'token', legacyToken: 'eb_user_token', currentUser: 'eb_current_user' };
+
+        function formatRupee(amount) { return '₹' + Number(amount).toLocaleString('en-IN'); }
+        function showToast(msg, type) { let t = document.createElement('div'); t.className = `toast ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white px-6 py-3 rounded-lg shadow-lg`; t.innerHTML = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+        function openRegisterModal() { document.getElementById('registerModal').style.display = 'flex'; }
+        function closeRegisterModal() { document.getElementById('registerModal').style.display = 'none'; }
+        function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
+        function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
+        function openTermsModal() { document.getElementById('termsModal').style.display = 'flex'; }
+        function closeTermsModal() { document.getElementById('termsModal').style.display = 'none'; }
+        function openPrivacyModal() { document.getElementById('privacyModal').style.display = 'flex'; }
+        function closePrivacyModal() { document.getElementById('privacyModal').style.display = 'none'; }
+        function accessProducts(cat) { const token = localStorage.getItem(AUTH_STORAGE_KEYS.token) || localStorage.getItem(AUTH_STORAGE_KEYS.legacyToken); if (token) window.location.href = `dashboard.html?section=products&category=${cat}`; else openLoginModal(); }
+        function saveAuthSession(token, user) {
+            const normalizedUser = {
+                id: user.id || '',
+                fullName: user.full_name || user.fullName || '',
+                email: user.email || '',
+                phone: user.phone || '',
+                businessName: user.business_name || user.businessName || user.organization_name || '',
+                businessType: user.business_type || user.businessType || 'Retail & Wholesale',
+                address: user.address || '123, Business Park, Andheri East, Mumbai - 400093',
+                city: user.city || 'Mumbai',
+                state: user.state || 'Maharashtra',
+                pincode: user.pincode || '400093',
+                role: user.role || 'business',
+                gst: user.gst || '22AAAAA0000A1Z',
+                memberSince: user.memberSince || new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date())
+            };
+            localStorage.setItem(AUTH_STORAGE_KEYS.token, token);
+            localStorage.setItem(AUTH_STORAGE_KEYS.legacyToken, token);
+            localStorage.setItem(AUTH_STORAGE_KEYS.currentUser, JSON.stringify(normalizedUser));
+            // Sync with dashboard-specific keys
+            localStorage.setItem('userData', JSON.stringify(normalizedUser));
+            localStorage.setItem('businessName', normalizedUser.businessName);
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+
+            // Thoroughly reset storage to ensure a "clean backend" experience for new registrations
+            const keysToClear = [
+                'cart', 'eb_app_settings',
+                'userData', 'businessName', 'token',
+                'eb_user_token', 'eb_current_user'
+            ];
+            keysToClear.forEach(k => localStorage.removeItem(k));
+            sessionStorage.clear();
+
+            const submitButton = e.target.querySelector('button[type="submit"]');
+            const originalLabel = submitButton?.innerHTML || '';
+            const pwd = document.getElementById('regPassword').value.trim();
+            if (pwd.length < 6) { showToast('Password min 6 chars', 'error'); return; }
+            const payload = {
+                fullName: document.getElementById('regFullName').value.trim(),
+                email: document.getElementById('regEmail').value.trim(),
+                phone: document.getElementById('regPhone').value.trim(),
+                businessName: document.getElementById('regBusinessName').value.trim(),
+                password: pwd,
+                address: '123, Business Park, Andheri East, Mumbai - 400093',
+                city: 'Mumbai',
+                state: 'Maharashtra',
+                pincode: '400093',
+                businessType: 'Retail & Wholesale',
+                yearsInBusiness: 'new',
+                gst: '22AAAAA0000A1Z',
+                memberSince: new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date())
+            };
+            try {
+                if (submitButton) { submitButton.disabled = true; submitButton.innerHTML = 'Creating account...'; }
+                const response = await fetch(`${API_URL}/auth/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                const data = await response.json();
+                if (!response.ok) { showToast(data.error || data.errors?.[0]?.message || 'Registration failed', 'error'); return; }
+                saveAuthSession(data.token, { ...payload, ...(data.user || {}) });
+                closeRegisterModal();
+                showToast('Registration successful! Redirecting...', 'success');
+                setTimeout(() => window.location.href = 'dashboard.html', 800);
+            } catch (error) { showToast('Unable to register right now. Please try again.', 'error'); }
+            finally { if (submitButton) { submitButton.disabled = false; submitButton.innerHTML = originalLabel; } }
+        }
+        async function handleLogin(e) { e.preventDefault(); const submitButton = e.target.querySelector('button[type="submit"]'); const originalLabel = submitButton?.innerHTML || ''; const payload = { email: document.getElementById('loginEmail').value.trim(), password: document.getElementById('loginPassword').value }; try { if (submitButton) { submitButton.disabled = true; submitButton.innerHTML = 'Signing in...'; } const response = await fetch(`${API_URL}/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const data = await response.json(); if (!response.ok) { showToast(data.error || data.errors?.[0]?.message || 'Login failed', 'error'); return; } saveAuthSession(data.token, data.user || payload); closeLoginModal(); showToast('Login successful! Redirecting...', 'success'); setTimeout(() => window.location.href = 'dashboard.html', 600); } catch (error) { showToast('Unable to login right now. Please try again.', 'error'); } finally { if (submitButton) { submitButton.disabled = false; submitButton.innerHTML = originalLabel; } } }
+
+        async function loadPricing() { const fallback = [{ category: 'Snacks', market_price: 8500, wholesale_price: 5100, early_bird_price: 2550 }, { category: 'Electronics', market_price: 25000, wholesale_price: 15000, early_bird_price: 7500 }, { category: 'Clothing', market_price: 21000, wholesale_price: 12600, early_bird_price: 6300 }, { category: 'Cosmetics', market_price: 12600, wholesale_price: 7560, early_bird_price: 3780 }]; const tbody = document.getElementById('pricing-table-body'); if (!tbody) return; tbody.innerHTML = fallback.map(p => `<tr><td class="px-6 py-4 font-bold text-blue-900 capitalize">${p.category}</td><td class="px-6 py-4 text-gray-500 line-through">${formatRupee(p.market_price)}</td><td class="px-6 py-4 font-semibold text-blue-800">${formatRupee(p.wholesale_price)}</td><td class="px-6 py-4 bg-orange-50"><div class="flex justify-between items-center"><span class="text-lg font-bold text-orange-600">${formatRupee(p.early_bird_price)}</span><span class="bg-orange-500 text-white text-[10px] px-2 py-1 rounded-full">50% OFF</span></div></td></tr>`).join(''); }
+        function initSocialLinks() { Object.entries(SOCIAL_LINKS).forEach(([key, url]) => { const el = document.getElementById(`footer${key.charAt(0).toUpperCase() + key.slice(1)}Link`); if (el) el.href = url; }); }
+
+        // Chatbot
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendChat = document.getElementById('sendChat');
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChat = document.getElementById('closeChat');
+
+        function addChatMessage(text, isUser) { const msg = document.createElement('div'); msg.className = `message ${isUser ? 'user' : 'bot'}`; msg.innerHTML = text; chatMessages.appendChild(msg); chatMessages.scrollTop = chatMessages.scrollHeight; }
+        async function getBotReply(msg) { const lower = msg.toLowerCase(); if (lower.includes('product')) return `🛍️ We have 46 premium products! Click any product card to see full details, description, stock, and add to cart. First order gets 50% OFF!`; if (lower.includes('order')) return `📦 You can track your orders in the "My Orders" section after logging in. First order gets 50% discount automatically!`; if (lower.includes('discount') || lower.includes('50')) return `🎉 First order gets 50% OFF automatically at checkout! Just register and place your first consignment order.`; if (lower.includes('support')) return `📞 You can reach us at +91 1800-123-4567 or email support@earlybird.com. We're here to help 24/7!`; if (lower.includes('register') || lower.includes('sign up')) return `📝 To register, click the "Register Free" button on the top right. It's free and takes just 2 minutes!`; if (lower.includes('price') || lower.includes('pricing')) return `💰 Our pricing is transparent! Check the Pricing Comparison table above. First order gets 50% off wholesale prices.`; if (lower.includes('delivery') || lower.includes('shipping')) return `🚚 We deliver across India within 3-7 business days. Free shipping on orders above ₹1500!`; if (lower.includes('return')) return `🔄 Returns accepted within 48 hours of delivery for damaged or expired goods. Contact support for assistance.`; if (lower.includes('term') || lower.includes('condition')) return `📜 Our Terms & Conditions cover business verification, consignment model, pricing, returns, and dispute resolution. Click "Terms & Conditions" in the footer to read the full document.`; if (lower.includes('privacy') || lower.includes('data')) return `🔒 Your privacy matters! We collect business information only for verification and order processing. We never share your data with third parties without consent. Read our full Privacy Policy in the footer.`; return `✨ I can help with products, orders, discounts, support, registration, pricing, delivery, returns, terms, and privacy. What would you like to know about Early Bird?`; }
+        async function handleChatSend() { const msg = chatInput.value.trim(); if (!msg) return; addChatMessage(msg, true); chatInput.value = ''; const reply = await getBotReply(msg); addChatMessage(reply, false); }
+        sendChat.addEventListener('click', handleChatSend); chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleChatSend(); });
+        chatToggle.addEventListener('click', () => { chatWindow.style.display = chatWindow.style.display === 'none' ? 'flex' : 'none'; });
+        closeChat.addEventListener('click', () => { chatWindow.style.display = 'none'; });
+
+        document.addEventListener('DOMContentLoaded', () => { loadPricing(); initSocialLinks(); window.addEventListener('scroll', () => { const nav = document.querySelector('nav'); if (window.scrollY > 20) nav.classList.add('shadow-lg'); else nav.classList.remove('shadow-lg'); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeRegisterModal(); closeLoginModal(); closeTermsModal(); closePrivacyModal(); } }); });
+    </script>
+</body>
+
+</html>
