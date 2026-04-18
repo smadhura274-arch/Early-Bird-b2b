@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "checkJs": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "target": "es2020",
+    "baseUrl": ".",
+    "paths": {
+      "*": [
+        "*",
+        "backend/node_modules/*"
+      ]
+    }
+  },
+  "include": [
+    "backend/**/*.js",
+    "Frontend/**/*.js",
+    "scripts/**/*.js",
+    "test-register.js"
+  ],
+  "exclude": [
+    "Backend",
+    "backend/node_modules",
+    "Backend/node_modules",
+    "node_modules",
+    "**/*.log"
+  ]
+}

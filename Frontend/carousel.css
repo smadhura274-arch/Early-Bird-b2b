@@ -1,0 +1,126 @@
+.carousel-wrapper {
+    position: relative;
+}
+
+.carousel-overflow {
+    overflow: hidden;
+    width: 100%;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.45s ease;
+    will-change: transform;
+}
+
+.carousel-product-card {
+    min-width: calc((100% - 40px) / 3);
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.98));
+    border: 1px solid rgba(226,232,240,0.9);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -30px rgba(15, 23, 42, 0.35);
+    flex-shrink: 0;
+}
+
+.carousel-product-card:hover img {
+    transform: scale(1.05);
+}
+
+.carousel-product-body {
+    padding: 18px;
+}
+
+.carousel-badge {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+}
+
+.carousel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.95);
+    color: #0f172a;
+    box-shadow: 0 16px 30px -18px rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.carousel-nav-btn i {
+    font-size: 28px;
+}
+
+.carousel-prev {
+    left: 0;
+}
+
+.carousel-next {
+    right: 0;
+}
+
+.carousel-nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 0;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.carousel-dot.active {
+    width: 30px;
+    background: #ea580c;
+}
+
+.carousel-counter {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+    .carousel-product-card {
+        min-width: calc((100% - 20px) / 2);
+    }
+}
+
+@media (max-width: 640px) {
+    .carousel-track {
+        gap: 16px;
+    }
+
+    .carousel-product-card {
+        min-width: 100%;
+    }
+
+    .carousel-nav-btn {
+        width: 40px;
+        height: 40px;
+    }
+}

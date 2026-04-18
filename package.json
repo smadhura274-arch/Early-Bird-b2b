@@ -1,0 +1,12 @@
+{
+  "name": "early-bird-root",
+  "version": "1.0.0",
+  "description": "Root management for Early Bird Platform",
+  "scripts": {
+    "install-all": "cd backend && npm install",
+    "server": "node backend/routes/server.js",
+    "client": "node scripts/serve-frontend.js",
+    "dev": "node scripts/dev.js",
+    "start": "node backend/routes/server.js"
+  }
+}
