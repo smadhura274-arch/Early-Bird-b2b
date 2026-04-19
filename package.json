@@ -1,12 +1,18 @@
 {
   "name": "early-bird-root",
   "version": "1.0.0",
-  "description": "Root management for Early Bird Platform",
+  "private": true,
+  "description": "Root workspace for the Early Bird platform",
   "scripts": {
-    "install-all": "cd backend && npm install",
-    "server": "node backend/routes/server.js",
-    "client": "node scripts/serve-frontend.js",
+    "postinstall": "npm install --prefix backend",
+    "install-all": "npm install --prefix backend",
+    "server": "node backend/server.js",
+    "backend:dev": "node backend/server.js",
+    "frontend:dev": "node scripts/serve-frontend.js",
     "dev": "node scripts/dev.js",
-    "start": "node backend/routes/server.js"
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.1.1"
   }
 }

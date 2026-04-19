@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..');
-const frontendDir = path.join(rootDir, 'Frontend');
+const frontendDir = path.join(rootDir, 'frontend');
 const preferredFrontendPort = Number(process.env.FRONTEND_PORT || 8080);
 const maxPortAttempts = 20;
 

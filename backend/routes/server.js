@@ -1,7 +1,9 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '../.env') });
+
+// Load environment variables from the backend folder root
+require('dotenv').config({ path: path.resolve(__dirname, '..', '.env') });
 
 const connectDB = require('../config/db');
 const seedProducts = require('../seed/products');
@@ -10,7 +12,7 @@ const productRoutes = require('./products');
 const orderRoutes = require('./orders');
 const consignmentRoutes = require('./consignment');
 
-const frontendRoot = path.join(__dirname, '../../Frontend');
+const frontendRoot = path.join(__dirname, '../../frontend');
 const PORT = process.env.PORT || 5000;
 
 function createApp() {
@@ -35,10 +37,10 @@ function createApp() {
     app.use('/api/orders', orderRoutes);
     app.use('/api/consignment', consignmentRoutes);
 
-    // Serve Static Assets
+    // Serve static assets
     app.use(express.static(frontendRoot));
 
-    // SPA Routes - Handle clean URLs for frontend pages
+    // SPA routes - handle clean URLs for frontend pages
     app.get(['/login', '/signup', '/register'], (req, res) => {
         res.sendFile(path.join(frontendRoot, 'index.html'));
     });
@@ -64,12 +66,13 @@ async function startServer() {
         await seedProducts();
 
         app.listen(PORT, () => {
-            console.log(`\n🚀 Server running on port ${PORT}`);
-            console.log(`👉 API Health: http://localhost:${PORT}/api/health`);
-            console.log(`👉 API Products: http://localhost:${PORT}/api/products`);
+            console.log('Server started successfully');
+            console.log(`Port: ${PORT}`);
+            console.log(`API Health: http://localhost:${PORT}/api/health`);
+            console.log(`API Products: http://localhost:${PORT}/api/products`);
         });
     } catch (err) {
-        console.error('❌ Server startup failed:', err.message);
+        console.error('Server startup failed:', err.message);
         process.exit(1);
     }
 }

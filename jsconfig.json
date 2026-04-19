@@ -14,14 +14,12 @@
   },
   "include": [
     "backend/**/*.js",
-    "Frontend/**/*.js",
+    "frontend/**/*.js",
     "scripts/**/*.js",
     "test-register.js"
   ],
   "exclude": [
-    "Backend",
     "backend/node_modules",
-    "Backend/node_modules",
     "node_modules",
     "**/*.log"
   ]

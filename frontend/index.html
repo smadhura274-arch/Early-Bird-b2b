@@ -742,8 +742,8 @@
 
                 <div class="legal-section">
                     <h3>2. Business Verification & Eligibility</h3>
-                    <p>Users must provide accurate and complete business information including valid GST number (if
-                        applicable), PAN card, and business address proof. Early Bird reserves the right to verify
+                    <p>Users must provide accurate and complete business information including PAN card, and business
+                        address proof. Early Bird reserves the right to verify
                         business credentials through third-party services. Mobile number verification via OTP is
                         mandatory for account security. You must be at least 18 years old and have the legal authority
                         to enter into contracts on behalf of your business.</p>
@@ -874,7 +874,7 @@
                     <h3>1. Information We Collect</h3>
                     <p>To provide our B2B services, we collect professional information including your <strong>Full
                             Name, Email Address, and Mobile Number</strong>. We also collect business-specific data such
-                        as <strong>Business Name, GST Number, PAN Card, Business Address, Years in Business, and Udyam
+                        as <strong>Business Name, PAN Card, Business Address, Years in Business, and Udyam
                             Registration numbers</strong> to facilitate legal B2B transactions in India. Additionally,
                         we collect usage data including IP addresses, browser type, device information, and browsing
                         patterns to improve our services.</p>
@@ -1054,7 +1054,6 @@
                 state: user.state || 'Maharashtra',
                 pincode: user.pincode || '400093',
                 role: user.role || 'business',
-                gst: user.gst || '22AAAAA0000A1Z',
                 memberSince: user.memberSince || new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date())
             };
             localStorage.setItem(AUTH_STORAGE_KEYS.token, token);
@@ -1093,7 +1092,6 @@
                 pincode: '400093',
                 businessType: 'Retail & Wholesale',
                 yearsInBusiness: 'new',
-                gst: '22AAAAA0000A1Z',
                 memberSince: new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date())
             };
             try {

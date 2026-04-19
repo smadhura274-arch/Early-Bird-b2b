@@ -4,63 +4,59 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/Frontend/index.html"
+      "destination": "/frontend/index.html"
     },
     {
       "source": "/index",
-      "destination": "/Frontend/index.html"
+      "destination": "/frontend/index.html"
     },
     {
       "source": "/login",
-      "destination": "/Frontend/index.html"
+      "destination": "/frontend/index.html"
     },
     {
       "source": "/signup",
-      "destination": "/Frontend/index.html"
+      "destination": "/frontend/index.html"
     },
     {
       "source": "/register",
-      "destination": "/Frontend/index.html"
+      "destination": "/frontend/index.html"
     },
     {
       "source": "/dashboard",
-      "destination": "/Frontend/dashboard.html"
+      "destination": "/frontend/dashboard.html"
     },
     {
       "source": "/dashboard.html",
-      "destination": "/Frontend/dashboard.html"
+      "destination": "/frontend/dashboard.html"
     },
     {
       "source": "/index.html",
-      "destination": "/Frontend/index.html"
-    },
-    {
-      "source": "/style.css",
-      "destination": "/Frontend/style.css"
+      "destination": "/frontend/index.html"
     },
     {
       "source": "/auth-guard.js",
-      "destination": "/Frontend/auth-guard.js"
+      "destination": "/frontend/auth-guard.js"
     },
     {
       "source": "/carousel.css",
-      "destination": "/Frontend/carousel.css"
+      "destination": "/frontend/carousel.css"
     },
     {
       "source": "/carousel.js",
-      "destination": "/Frontend/carousel.js"
+      "destination": "/frontend/carousel.js"
     },
     {
       "source": "/chatbot.css",
-      "destination": "/Frontend/chatbot.css"
+      "destination": "/frontend/chatbot.css"
     },
     {
       "source": "/chatbot.js",
-      "destination": "/Frontend/chatbot.js"
+      "destination": "/frontend/chatbot.js"
     },
     {
       "source": "/dashboard-fixes.js",
-      "destination": "/Frontend/dashboard-fixes.js"
+      "destination": "/frontend/dashboard-fixes.js"
     }
   ]
 }

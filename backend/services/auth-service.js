@@ -33,10 +33,6 @@ function isValidPincode(pincode) {
     return !pincode || /^[0-9]{6}$/.test(normalizeString(pincode));
 }
 
-function isValidGstNumber(gstNumber) {
-    return /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gstNumber);
-}
-
 function isValidPanNumber(panNumber) {
     return /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(panNumber);
 }
@@ -83,14 +79,13 @@ function formatUser(user) {
         city: user.city,
         state: user.state,
         pincode: user.pincode,
-        gst: user.gstNumber || '',
         pan: user.panNumber || '',
         role: user.role,
         memberSince: createdAt
             ? new Intl.DateTimeFormat('en-US', {
-                  month: 'long',
-                  year: 'numeric'
-              }).format(createdAt)
+                month: 'long',
+                year: 'numeric'
+            }).format(createdAt)
             : ''
     };
 }
@@ -121,14 +116,11 @@ function buildRegistrationPayload(body) {
         ),
         yearsInBusiness: normalizeString(
             pickFirstValue(body.yearsInBusiness, body.years_in_business, body.yearsInOperation) ||
-                'new'
+            'new'
         ),
         udyamRegistration: normalizeString(
             pickFirstValue(body.udyamNumber, body.udyam_number, body.registrationNumber)
         ),
-        gstNumber: normalizeString(
-            pickFirstValue(body.gstNumber, body.gst_number, body.gst)
-        ).toUpperCase(),
         panNumber: normalizeString(
             pickFirstValue(body.panNumber, body.pan_number, body.pan)
         ).toUpperCase(),
@@ -178,14 +170,8 @@ function validateRegistrationPayload(payload) {
         errors.push({ field: 'pincode', message: 'Pincode must be exactly 6 digits' });
     }
 
-    if (payload.gstNumber && !isValidGstNumber(payload.gstNumber)) {
-        errors.push({
-            field: 'gstNumber',
-            message: 'Invalid GSTIN format (e.g. 22AAAAA0000A1Z5)'
-        });
-    }
-
-    if (payload.panNumber && !isValidPanNumber(payload.panNumber)) {
+    // PAN remains optional (consistent behavior)
+    if (payload.panNumber && payload.panNumber.trim() !== '' && !isValidPanNumber(payload.panNumber)) {
         errors.push({
             field: 'panNumber',
             message: 'Invalid PAN format (e.g. ABCDE1234F)'
@@ -247,7 +233,6 @@ async function registerUser(body) {
         businessType: payload.businessType || 'other',
         yearsInBusiness: payload.yearsInBusiness,
         udyamRegistration: payload.udyamRegistration,
-        gstNumber: payload.gstNumber,
         panNumber: payload.panNumber,
         businessAddress: payload.businessAddress,
         city: payload.city,

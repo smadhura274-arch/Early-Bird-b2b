@@ -18,7 +18,7 @@ function runProcess(name, command, args, cwd) {
     return child;
 }
 
-const backend = runProcess('backend', 'node', ['backend/routes/server.js'], rootDir);
+const backend = runProcess('backend', 'node', ['backend/server.js'], rootDir);
 const frontend = runProcess('frontend', 'node', ['scripts/serve-frontend.js'], rootDir);
 
 function shutdown() {
