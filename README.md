@@ -22,3 +22,4 @@ Early Bird is a consignment-first B2B supply platform for small business owners 
 - Root start command: `npm start`
 - Required environment variables: `MONGODB_URI`, `JWT_SECRET`
 - Optional environment variables: `PORT`, `FRONTEND_PORT`, `MONGODB_URI_FALLBACK`
+"# Early-Bird-b2b" 
