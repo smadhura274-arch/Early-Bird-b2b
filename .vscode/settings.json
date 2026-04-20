@@ -1,0 +1,9 @@
+{
+  "files.exclude": {
+    "**/Backend": true
+  },
+  "search.exclude": {
+    "**/Backend": true
+  },
+  "json.schemaDownload.enable": false
+}

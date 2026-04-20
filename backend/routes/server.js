@@ -14,6 +14,7 @@ const consignmentRoutes = require('./consignment');
 
 const frontendRoot = path.join(__dirname, '../../frontend');
 const PORT = process.env.PORT || 5000;
+let initializationPromise = null;
 
 function createApp() {
     const app = express();
@@ -60,10 +61,30 @@ function createApp() {
 
 const app = createApp();
 
-async function startServer() {
-    try {
+async function initializeApp() {
+    if (initializationPromise) {
+        await initializationPromise;
+        return app;
+    }
+
+    initializationPromise = (async () => {
         await connectDB();
         await seedProducts();
+        return app;
+    })();
+
+    try {
+        await initializationPromise;
+        return app;
+    } catch (err) {
+        initializationPromise = null;
+        throw err;
+    }
+}
+
+async function startServer() {
+    try {
+        await initializeApp();
 
         app.listen(PORT, () => {
             console.log('Server started successfully');
@@ -84,5 +105,6 @@ if (require.main === module) {
 module.exports = {
     app,
     createApp,
+    initializeApp,
     startServer
 };

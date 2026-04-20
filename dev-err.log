@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Early Bird | Business Dashboard - Enhanced Commerce</title>
+    <!-- Tailwind + Fonts + Icons + Chart.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #f8fafc; }
+        .dashboard-card { transition: all 0.2s ease; background: rgba(255,255,255,0.9); backdrop-filter: blur(2px); border: 1px solid rgba(249,115,22,0.15); border-radius: 1.5rem; }
+        .dashboard-card:hover { transform: translateY(-3px); border-color: #F97316; box-shadow: 0 12px 25px -12px rgba(0,0,0,0.1); }
+        .sidebar-item { transition: all 0.2s; cursor: pointer; border-radius: 0.75rem; }
+        .sidebar-item.active { background: linear-gradient(90deg, rgba(249,115,22,0.12) 0%, transparent 100%); border-left: 3px solid #F97316; }
+        .sidebar-item:hover { background: #fef3c7; padding-left: 1rem; }
+        .product-card { transition: all 0.2s; background: white; border-radius: 1.25rem; overflow: hidden; border: 1px solid #f1f5f9; cursor: pointer; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12); border-color: #F97316; }
+        .toast { position: fixed; bottom: 24px; right: 24px; z-index: 999; animation: slideUp 0.2s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 1000; display: flex; align-items: center; justify-content: center; }
+        .product-modal { background: white; max-width: 500px; width: 90%; border-radius: 2rem; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .carousel-wrapper { position: relative; padding: 0 2rem; }
+        .carousel-overflow { overflow-x: auto; scroll-behavior: smooth; scrollbar-width: thin; }
+        .carousel-track { display: flex; gap: 1.25rem; width: max-content; }
+        .carousel-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: white; border: 1px solid #e2e8f0; border-radius: 9999px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.05); transition: 0.1s; }
+        .carousel-nav-btn:hover { background: #F97316; color: white; border-color: #F97316; }
+        .carousel-prev { left: 0; }
+        .carousel-next { right: 0; }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #eef2ff; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #F97316; border-radius: 10px; }
+        .payment-option { transition: 0.1s; cursor: pointer; }
+        .payment-option.selected { border-color: #F97316; background: #fff7ed; box-shadow: 0 0 0 2px #F97316; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- TOP NAV -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-gray-100 fixed top-0 w-full z-50 shadow-sm">
+        <div class="px-5 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl"><i class="ri-menu-line"></i></button>
+                <div class="flex items-center gap-1">
+                    <i class="ri-shining-2-fill text-3xl text-orange-500"></i>
+                    <span class="text-xl font-black"><span class="text-blue-900">EARLY</span><span class="text-orange-500">BIRD</span></span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative hidden sm:block"><i class="ri-notification-3-line text-xl text-gray-600"></i><span class="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center">3</span></div>
+                <div class="relative">
+                    <button id="userDropdownBtn" class="flex items-center gap-2">
+                        <div id="navAvatar" class="w-9 h-9 bg-gradient-to-br from-orange-500 to-amber-600 rounded-full flex items-center justify-center text-white font-bold text-sm">B</div>
+                        <span id="navBusinessName" class="hidden md:inline text-sm font-semibold">Retail Mart</span>
+                        <i class="ri-arrow-down-s-line hidden md:inline"></i>
+                    </button>
+                    <div id="userMenuPanel" class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg hidden z-50 border">
+                        <a href="#" onclick="showSection('profile'); return false;" class="block px-4 py-2 text-sm hover:bg-gray-50"><i class="ri-user-line mr-2"></i>Profile</a>
+                        <a href="#" onclick="showSection('settings'); return false;" class="block px-4 py-2 text-sm hover:bg-gray-50"><i class="ri-settings-line mr-2"></i>Settings</a>
+                        <hr class="my-1">
+                        <a href="#" onclick="logout()" class="block px-4 py-2 text-sm text-red-600"><i class="ri-logout-box-line mr-2"></i>Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR + MAIN -->
+    <div class="flex pt-16">
+        <aside id="sidebar" class="fixed top-16 left-0 w-64 h-[calc(100vh-64px)] bg-white shadow-xl transform -translate-x-full lg:translate-x-0 transition-transform z-40 overflow-y-auto">
+            <div class="p-5">
+                <div class="bg-gradient-to-r from-orange-500 to-red-500 rounded-xl p-4 text-white text-center mb-6">
+                    <i class="ri-store-line text-2xl"></i>
+                    <p class="text-xs mt-1">Welcome back,</p>
+                    <p id="sidebarBusinessName" class="font-bold text-sm">Business</p>
+                </div>
+                <nav class="space-y-1.5">
+                    <button onclick="showSection('overview')" class="sidebar-item w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3"><i class="ri-dashboard-line"></i><span>Overview</span></button>
+                    <button onclick="showSection('products')" class="sidebar-item w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3"><i class="ri-shopping-bag-line"></i><span>Products</span></button>
+                    <button onclick="showSection('orders')" class="sidebar-item w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3"><i class="ri-file-list-line"></i><span>My Orders</span></button>
+                    <button onclick="showSection('cart')" class="sidebar-item w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3"><i class="ri-shopping-cart-line"></i><span>Cart</span><span id="cartBadgeSide" class="ml-auto bg-orange-500 text-white text-[10px] px-2 py-0.5 rounded-full">0</span></button>
+                    <button onclick="showSection('payment')" class="sidebar-item w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3"><i class="ri-wallet-3-line"></i><span>Checkout</span></button>
+                    <button onclick="showSection('analytics')" class="sidebar-item w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3"><i class="ri-bar-chart-2-line"></i><span>Analytics</span></button>
+                    <button onclick="showSection('support')" class="sidebar-item w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3"><i class="ri-customer-service-line"></i><span>Support</span></button>
+                    <button onclick="showSection('profile')" class="sidebar-item w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3"><i class="ri-user-settings-line"></i><span>Profile</span></button>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-5 lg:p-7 overflow-x-auto">
+            <!-- OVERVIEW (simplified) -->
+            <div id="overviewSection" class="section"><div class="mb-6"><h1 class="text-2xl font-bold">Business Dashboard</h1><p class="text-gray-500">Manage & grow with Early Bird</p></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-8">
+                    <div class="dashboard-card p-5"><p class="text-gray-500 text-xs">Total Orders</p><p id="totalOrders" class="text-3xl font-black text-orange-600">24</p></div>
+                    <div class="dashboard-card p-5"><p class="text-gray-500 text-xs">Total Spent</p><p id="totalSpent" class="text-3xl font-black text-orange-600">₹18,450</p></div>
+                    <div class="dashboard-card p-5"><p class="text-gray-500 text-xs">Cart Items</p><p id="overviewCartCount" class="text-3xl font-black text-blue-600">0</p></div>
+                    <div class="dashboard-card p-5 bg-orange-50"><p class="text-gray-500 text-xs">Discount</p><p id="discountStatusBadge" class="text-green-700 font-bold">50% OFF Eligible</p></div>
+                </div>
+                <div class="bg-white rounded-2xl p-5"><h3 class="font-bold mb-2">Recent Activity</h3><p class="text-sm text-gray-500">Your first purchase unlocks 50% off on wholesale deals.</p></div>
+            </div>
+
+            <!-- PRODUCTS SECTION (ENHANCED with rich media & modal) -->
+            <div id="productsSection" class="section hidden">
+                <div class="mb-5 flex flex-wrap justify-between items-center"><h1 class="text-2xl font-bold">Product Catalog</h1><p class="text-gray-500">Tap any product to view details</p></div>
+                <div class="bg-white rounded-xl p-3 flex flex-wrap gap-3 mb-6 shadow-sm">
+                    <input type="text" id="productSearch" placeholder="Search products..." class="flex-1 border rounded-xl px-4 py-2 text-sm">
+                    <select id="categoryFilter" class="border rounded-xl px-3 py-2 text-sm"><option value="all">All Categories</option><option>snacks</option><option>stationery</option><option>cosmetics</option><option>clothing</option><option>electronics</option><option>organic</option><option>handmade</option><option>accessories</option></select>
+                    <select id="sortBy" class="border rounded-xl px-3 py-2 text-sm"><option value="name">Name</option><option value="price_low">Price: Low to High</option><option value="price_high">Price: High to Low</option></select>
+                </div>
+                <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+            </div>
+
+            <!-- ORDERS & CART & PAYMENT sections -->
+            <div id="ordersSection" class="section hidden"><div class="mb-5"><h1 class="text-2xl font-bold">My Orders</h1></div><div id="ordersList" class="space-y-4"></div></div>
+            <div id="cartSection" class="section hidden"><div class="mb-5"><h1 class="text-2xl font-bold">Shopping Cart</h1></div><div class="grid lg:grid-cols-12 gap-6"><div class="lg:col-span-7 bg-white rounded-2xl shadow-sm p-4" id="cartItemsContainer"></div><div class="lg:col-span-5 bg-white rounded-2xl shadow-sm p-5 sticky top-24"><h3 class="font-bold text-lg">Order Summary</h3><div class="mt-4 space-y-2 text-sm"><div class="flex justify-between"><span>Subtotal</span><span id="cartSubtotalVal">₹0</span></div><div class="flex justify-between text-green-600" id="discountRowCart"><span>First Order 50% off</span><span id="cartDiscountVal">-₹0</span></div><div class="flex justify-between"><span>GST (18%)</span><span id="cartTaxVal">₹0</span></div><div class="flex justify-between"><span>Shipping</span><span id="cartShippingVal">₹0</span></div><div class="border-t pt-2 flex justify-between font-bold text-orange-600 text-lg"><span>Total</span><span id="cartTotalVal">₹0</span></div><button onclick="goToPaymentFromCart()" class="w-full mt-5 bg-orange-500 text-white py-2.5 rounded-xl font-bold">Proceed to Checkout</button></div></div></div></div>
+            
+            <!-- ENHANCED PAYMENT SECTION: PhonePe/Google Pay (UPI) + Credit/Debit Card -->
+            <div id="paymentSection" class="section hidden">
+                <div class="mb-5"><h1 class="text-2xl font-bold">Secure Checkout</h1><p class="text-gray-500">Choose payment method: UPI (PhonePe/GPay) or Card</p></div>
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 space-y-5">
+                        <div class="bg-white p-5 rounded-2xl">
+                            <h3 class="font-bold mb-3">Payment Method</h3>
+                            <div class="space-y-3">
+                                <div id="optionUpi" class="payment-option flex items-center gap-3 p-3 border rounded-xl bg-orange-50 border-orange-300" data-method="upi">
+                                    <i class="ri-phone-line text-2xl text-orange-600"></i><span class="font-medium">UPI (PhonePe / Google Pay)</span>
+                                    <i class="ri-checkbox-circle-fill ml-auto text-orange-500 hidden selected-icon"></i>
+                                </div>
+                                <div id="optionCard" class="payment-option flex items-center gap-3 p-3 border rounded-xl" data-method="card">
+                                    <i class="ri-bank-card-line text-2xl text-blue-600"></i><span class="font-medium">Credit / Debit Card</span>
+                                    <i class="ri-checkbox-circle-fill ml-auto text-orange-500 hidden selected-icon"></i>
+                                </div>
+                            </div>
+                            <!-- UPI Fields -->
+                            <div id="upiDetailsPanel" class="mt-4 p-3 bg-gray-50 rounded-xl">
+                                <label class="block text-sm font-semibold">UPI ID (PhonePe/Google Pay)</label>
+                                <input type="text" id="upiIdInput" placeholder="yourname@okhdfcbank" class="w-full border rounded-lg px-3 py-2 mt-1">
+                                <p class="text-xs text-gray-400 mt-1">Enter VPA like 9876543210@ybl</p>
+                            </div>
+                            <!-- Card Details Panel -->
+                            <div id="cardDetailsPanel" class="mt-4 hidden p-3 bg-gray-50 rounded-xl space-y-3">
+                                <input type="text" id="cardNumber" placeholder="Card Number (4111 1111 1111 1111)" class="w-full border rounded-lg px-3 py-2 text-sm">
+                                <div class="flex gap-3"><input type="text" id="cardExpiry" placeholder="MM/YY" class="w-1/2 border rounded-lg px-3 py-2 text-sm"><input type="text" id="cardCvv" placeholder="CVV" class="w-1/2 border rounded-lg px-3 py-2 text-sm"></div>
+                                <input type="text" id="cardName" placeholder="Cardholder Name" class="w-full border rounded-lg px-3 py-2 text-sm">
+                            </div>
+                            <div class="mt-2 text-xs text-gray-500"><i class="ri-lock-line"></i> 100% secure payment gateway (demo simulation)</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl">
+                            <h3 class="font-bold mb-3">Billing Address</h3><input type="text" id="billingAddr" placeholder="Street address" class="w-full border rounded-lg p-2 mb-2 text-sm">
+                            <div class="flex gap-2"><input id="billingCity" placeholder="City" class="w-1/2 border rounded-lg p-2 text-sm"><input id="billingPincode" placeholder="Pincode" class="w-1/2 border rounded-lg p-2 text-sm"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl h-fit sticky top-24">
+                        <h3 class="font-bold text-xl">Payable Amount</h3>
+                        <div class="mt-3 space-y-1"><div class="flex justify-between"><span>Subtotal</span><span id="paySubtotalSpan">₹0</span></div><div class="flex justify-between text-green-600"><span>Discount</span><span id="payDiscountSpan">-₹0</span></div><div class="flex justify-between"><span>Tax + Shipping</span><span id="payExtraSpan">₹0</span></div><div class="border-t mt-2 pt-2 flex justify-between font-black text-orange-600 text-xl"><span>Total</span><span id="payFinalSpan">₹0</span></div><button id="placeOrderBtn" onclick="placeOrder()" class="w-full mt-5 bg-blue-900 text-white py-3 rounded-xl font-bold">Pay & Place Order</button></div>
+                    </div>
+                </div>
+            </div>
+            <div id="analyticsSection" class="section hidden"><div class="bg-white p-5 rounded-2xl"><canvas id="monthlyChart" height="200"></canvas></div></div>
+            <div id="supportSection" class="section hidden"><div class="bg-white p-6 rounded-2xl text-center"><i class="ri-customer-service-2-line text-5xl text-orange-500"></i><p class="mt-2">📞 support@earlybird.com</p></div></div>
+            <div id="profileSection" class="section hidden"><div class="bg-white p-6 rounded-2xl"><p class="text-center">Business Profile details loaded from registration.</p></div></div>
+            <div id="settingsSection" class="section hidden"><div class="bg-white p-6 rounded-2xl"><p>Preferences panel</p></div></div>
+            <div id="successSection" class="section hidden"><div class="text-center py-20"><i class="ri-checkbox-circle-fill text-7xl text-green-500"></i><h2 class="text-2xl font-bold mt-3">Order Placed Successfully!</h2><button onclick="showSection('orders')" class="mt-5 bg-orange-500 text-white px-6 py-2 rounded-xl">View Orders</button></div></div>
+        </main>
+    </div>
+
+    <script>
+        // ---------- ENHANCED PRODUCTS + CART + REALISTIC PAYMENT GATEWAY (UPI/CARD) ----------
+        let authToken = localStorage.getItem('token') || 'demo';
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        let allProducts = [];
+        let isFirstOrder = true;   // first order discount 50% off (early bird price)
+        let currentCategory = 'all', currentSort = 'name', currentSearch = '';
+        let selectedPaymentMethod = 'upi';  // default upi
+
+        // Helper functions
+        function showToast(msg, type = 'info') { let t = document.createElement('div'); t.className = `toast ${type === 'error' ? 'bg-red-500' : type === 'success' ? 'bg-green-500' : 'bg-blue-500'} text-white px-4 py-2 rounded-lg shadow-lg text-sm`; t.innerHTML = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+        function formatMoney(val) { return `₹${Number(val).toFixed(2)}`; }
+        function persistCart() { localStorage.setItem('cart', JSON.stringify(cart)); updateCartUI(); }
+        
+        function updateCartUI() {
+            let badge = document.getElementById('cartBadgeSide');
+            let overviewCount = document.getElementById('overviewCartCount');
+            let count = cart.reduce((s, i) => s + i.quantity, 0);
+            if (badge) badge.innerText = count;
+            if (overviewCount) overviewCount.innerText = count;
+            if (document.getElementById('cartItemsContainer')) renderCartItems();
+            updatePaymentSummaryGlobally();
+        }
+        
+        function calculateTotals() {
+            let subtotal = cart.reduce((s, i) => s + (i.price * i.quantity), 0);
+            let discount = isFirstOrder ? subtotal * 0.5 : 0;
+            let afterDiscount = subtotal - discount;
+            let tax = afterDiscount * 0.18;
+            let shipping = afterDiscount > 1500 ? 0 : 99;
+            let total = afterDiscount + tax + shipping;
+            return { subtotal, discount, tax, shipping, total };
+        }
+        
+        function renderCartItems() {
+            let container = document.getElementById('cartItemsContainer');
+            if (!container) return;
+            if (cart.length === 0) { container.innerHTML = '<div class="text-center p-10 text-gray-400"><i class="ri-shopping-cart-line text-4xl"></i><p>Cart is empty</p></div>'; return; }
+            let html = '<div class="divide-y">';
+            cart.forEach((item, idx) => {
+                html += `<div class="py-3 flex justify-between items-center"><div><p class="font-semibold">${item.name}</p><p class="text-xs">Qty: ${item.quantity} x ${formatMoney(item.price)}</p></div><div><span class="font-bold">${formatMoney(item.price * item.quantity)}</span><button onclick="removeCartItem(${idx})" class="ml-3 text-red-500"><i class="ri-delete-bin-line"></i></button></div></div>`;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+            let totals = calculateTotals();
+            document.getElementById('cartSubtotalVal').innerText = formatMoney(totals.subtotal);
+            document.getElementById('cartDiscountVal').innerText = formatMoney(totals.discount);
+            document.getElementById('cartTaxVal').innerText = formatMoney(totals.tax);
+            document.getElementById('cartShippingVal').innerText = totals.shipping === 0 ? 'Free' : formatMoney(totals.shipping);
+            document.getElementById('cartTotalVal').innerText = formatMoney(totals.total);
+            let discountRow = document.getElementById('discountRowCart');
+            if (discountRow) discountRow.style.display = isFirstOrder && totals.subtotal > 0 ? 'flex' : 'none';
+        }
+        
+        function updatePaymentSummaryGlobally() {
+            let totals = calculateTotals();
+            if (document.getElementById('paySubtotalSpan')) document.getElementById('paySubtotalSpan').innerText = formatMoney(totals.subtotal);
+            if (document.getElementById('payDiscountSpan')) document.getElementById('payDiscountSpan').innerText = formatMoney(totals.discount);
+            let extras = totals.tax + totals.shipping;
+            if (document.getElementById('payExtraSpan')) document.getElementById('payExtraSpan').innerText = formatMoney(extras);
+            if (document.getElementById('payFinalSpan')) document.getElementById('payFinalSpan').innerText = formatMoney(totals.total);
+        }
+        
+        window.removeCartItem = function(idx) { cart.splice(idx, 1); persistCart(); showToast('Item removed', 'info'); };
+        
+        function addToCart(product, qty) {
+            let price = isFirstOrder ? product.early_bird_price : product.wholesale_price;
+            let existing = cart.find(i => i.id === product.id);
+            if (existing) existing.quantity += qty;
+            else cart.push({ id: product.id, name: product.product_name, price: price, quantity: qty, image: product.image_url });
+            persistCart();
+            showToast(`${product.product_name} added to cart`, 'success');
+        }
+        
+        // Enhanced product list with high-quality images & extra products
+        function loadEnhancedProducts() {
+            allProducts = [
+                { id: 1, product_name: 'Spicy Mango Tango Chips', category: 'snacks', market_price: 150, wholesale_price: 85, early_bird_price: 42, image_url: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300&h=200&fit=crop', is_new: true, description: 'Crunchy and tangy, best selling snack pack' },
+                { id: 2, product_name: 'Premium Leather Journal', category: 'stationery', market_price: 450, wholesale_price: 270, early_bird_price: 135, image_url: 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=300&h=200&fit=crop', is_new: false, description: 'Handcrafted vegan leather notebook' },
+                { id: 3, product_name: 'Matte Lipstick - Rust Red', category: 'cosmetics', market_price: 599, wholesale_price: 350, early_bird_price: 175, image_url: 'https://images.unsplash.com/photo-1586495764447-aa173bdb1f24?w=300&h=200&fit=crop', is_new: true, description: 'Long-lasting, cruelty-free matte finish' },
+                { id: 4, product_name: 'Organic Cotton Oversized Tee', category: 'clothing', market_price: 1299, wholesale_price: 780, early_bird_price: 390, image_url: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=200&fit=crop', is_new: false, description: '100% organic cotton, sustainable' },
+                { id: 5, product_name: 'Noise Cancelling Earbuds', category: 'electronics', market_price: 3999, wholesale_price: 2399, early_bird_price: 1199, image_url: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&h=200&fit=crop', is_new: true, description: 'Wireless, 30hr battery' },
+                { id: 6, product_name: 'Raw Himalayan Honey', category: 'organic', market_price: 650, wholesale_price: 390, early_bird_price: 195, image_url: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=300&h=200&fit=crop', is_new: false, description: 'Unfiltered, chemical-free' },
+                { id: 7, product_name: 'Minimalist Leather Wallet', category: 'accessories', market_price: 1800, wholesale_price: 1080, early_bird_price: 540, image_url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=300&h=200&fit=crop', is_new: false, description: 'RFID blocking, slim design' },
+                { id: 8, product_name: 'Ceramic Coffee Mug Set', category: 'handmade', market_price: 950, wholesale_price: 570, early_bird_price: 285, image_url: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=300&h=200&fit=crop', is_new: true, description: 'Set of 2 artisan mugs' },
+                { id: 9, product_name: 'Smart Fitness Band', category: 'electronics', market_price: 2499, wholesale_price: 1499, early_bird_price: 750, image_url: 'https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=300&h=200&fit=crop', is_new: true, description: 'Heart rate & step tracker' }
+            ];
+            filterAndDisplayProducts();
+        }
+        
+        function filterAndDisplayProducts() {
+            let filtered = [...allProducts];
+            if (currentSearch) filtered = filtered.filter(p => p.product_name.toLowerCase().includes(currentSearch.toLowerCase()) || p.category.includes(currentSearch));
+            if (currentCategory !== 'all') filtered = filtered.filter(p => p.category === currentCategory);
+            let priceKey = isFirstOrder ? 'early_bird_price' : 'wholesale_price';
+            if (currentSort === 'price_low') filtered.sort((a,b) => a[priceKey] - b[priceKey]);
+            else if (currentSort === 'price_high') filtered.sort((a,b) => b[priceKey] - a[priceKey]);
+            else filtered.sort((a,b) => a.product_name.localeCompare(b.product_name));
+            let grid = document.getElementById('productsGrid');
+            if (!grid) return;
+            if (!filtered.length) { grid.innerHTML = '<div class="col-span-full text-center py-10">No products</div>'; return; }
+            grid.innerHTML = filtered.map(p => {
+                let displayPrice = isFirstOrder ? p.early_bird_price : p.wholesale_price;
+                return `<div class="product-card" onclick="openProductModal(${p.id})"><div class="h-44 bg-gray-100 relative"><img src="${p.image_url}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x200?text=Product'"><span class="absolute top-2 left-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full">${p.category}</span>${isFirstOrder ? '<span class="absolute top-2 right-2 bg-orange-500 text-white text-[10px] px-2 py-0.5 rounded-full">50% off</span>' : ''}</div><div class="p-3"><h4 class="font-bold text-md">${p.product_name}</h4><div class="flex justify-between items-center mt-1"><span class="text-orange-600 font-black text-xl">${formatMoney(displayPrice)}</span><span class="text-gray-400 line-through text-sm">${formatMoney(p.market_price)}</span></div><div class="flex gap-2 mt-3"><input id="qty_${p.id}" type="number" value="1" min="1" class="w-14 border rounded-lg text-center text-sm" onclick="event.stopPropagation()"><button onclick="event.stopPropagation(); addToCartById(${p.id})" class="bg-blue-900 text-white px-3 py-1 rounded-lg text-sm">Add</button><button onclick="event.stopPropagation(); quickBuy(${p.id})" class="bg-orange-500 text-white px-3 py-1 rounded-lg text-sm">Buy</button></div></div></div>`;
+            }).join('');
+        }
+        
+        window.addToCartById = function(pid) { let p = allProducts.find(pr => pr.id === pid); let qty = parseInt(document.getElementById(`qty_${pid}`)?.value || 1); if(p) addToCart(p, qty); };
+        window.quickBuy = function(pid) { let p = allProducts.find(pr => pr.id === pid); if(p) { addToCart(p, 1); showSection('cart'); } };
+        
+        // Product Modal (View Details)
+        let modalDiv = null;
+        window.openProductModal = function(productId) {
+            let product = allProducts.find(p => p.id === productId);
+            if(!product) return;
+            let price = isFirstOrder ? product.early_bird_price : product.wholesale_price;
+            let modalHtml = `<div class="modal-backdrop" id="productModal"><div class="product-modal p-5"><div class="flex justify-between"><h2 class="text-xl font-bold">${product.product_name}</h2><button onclick="closeModal()" class="text-gray-500 text-2xl">&times;</button></div><img src="${product.image_url}" class="w-full h-52 object-cover rounded-xl my-3" onerror="this.src='https://placehold.co/400x250'"><p class="text-gray-600">${product.description}</p><p class="mt-2 font-bold text-orange-600 text-2xl">${formatMoney(price)} <span class="line-through text-gray-400 text-sm">${formatMoney(product.market_price)}</span></p><div class="flex gap-3 mt-4"><input id="modalQty" type="number" value="1" class="border rounded-lg w-20 text-center"><button onclick="addToCartById(${product.id}); closeModal();" class="bg-blue-900 text-white px-5 py-2 rounded-lg">Add to Cart</button><button onclick="quickBuy(${product.id}); closeModal();" class="bg-orange-500 text-white px-5 py-2 rounded-lg">Buy Now</button></div></div></div>`;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+        };
+        window.closeModal = function() { document.getElementById('productModal')?.remove(); };
+        
+        // Payment selection UI: PhonePe / Card toggle
+        function initPaymentOptions() {
+            const upiDiv = document.getElementById('optionUpi');
+            const cardDiv = document.getElementById('optionCard');
+            const upiPanel = document.getElementById('upiDetailsPanel');
+            const cardPanel = document.getElementById('cardDetailsPanel');
+            const setActive = (method) => {
+                selectedPaymentMethod = method;
+                document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected', 'border-orange-300', 'bg-orange-50'));
+                document.querySelectorAll('.selected-icon').forEach(icon => icon.classList.add('hidden'));
+                if(method === 'upi') {
+                    upiDiv.classList.add('selected', 'border-orange-300', 'bg-orange-50');
+                    upiDiv.querySelector('.selected-icon').classList.remove('hidden');
+                    upiPanel.classList.remove('hidden');
+                    cardPanel.classList.add('hidden');
+                } else {
+                    cardDiv.classList.add('selected', 'border-orange-300', 'bg-orange-50');
+                    cardDiv.querySelector('.selected-icon').classList.remove('hidden');
+                    upiPanel.classList.add('hidden');
+                    cardPanel.classList.remove('hidden');
+                }
+            };
+            upiDiv.onclick = () => setActive('upi');
+            cardDiv.onclick = () => setActive('card');
+            setActive('upi');
+        }
+        
+        // Place order with validation
+        window.placeOrder = function() {
+            if (cart.length === 0) { showToast('Cart is empty', 'error'); return; }
+            let billingAddr = document.getElementById('billingAddr')?.value.trim();
+            if (!billingAddr) { showToast('Enter billing address', 'error'); return; }
+            if (selectedPaymentMethod === 'upi') {
+                let upiId = document.getElementById('upiIdInput')?.value.trim();
+                if (!upiId || !upiId.includes('@')) { showToast('Valid UPI ID required (e.g., name@bank)', 'error'); return; }
+                showToast(`Payment of ${formatMoney(calculateTotals().total)} initiated via UPI (${upiId})`, 'success');
+            } else if (selectedPaymentMethod === 'card') {
+                let cardNum = document.getElementById('cardNumber')?.value.replace(/\s/g, '');
+                let expiry = document.getElementById('cardExpiry')?.value;
+                let cvv = document.getElementById('cardCvv')?.value;
+                if (!cardNum || cardNum.length < 13) { showToast('Enter valid card number', 'error'); return; }
+                if (!expiry || !expiry.match(/^\d{2}\/\d{2}$/)) { showToast('Enter expiry (MM/YY)', 'error'); return; }
+                if (!cvv || cvv.length < 3) { showToast('Invalid CVV', 'error'); return; }
+                showToast(`Payment of ${formatMoney(calculateTotals().total)} processed via Card ending ${cardNum.slice(-4)}`, 'success');
+            }
+            // order success simulation
+            setTimeout(() => {
+                showToast('Order placed! 🎉', 'success');
+                cart = [];
+                persistCart();
+                showSection('successSection');
+                setTimeout(() => { showSection('overview'); updateCartUI(); }, 1500);
+            }, 500);
+        };
+        
+        function goToPaymentFromCart() { if(cart.length===0){showToast('Cart empty','error');return;} showSection('payment'); updatePaymentSummaryGlobally(); initPaymentOptions(); }
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(el => el.classList.add('hidden'));
+            let target = document.getElementById(`${section}Section`);
+            if(target) target.classList.remove('hidden');
+            if(section === 'cart') renderCartItems();
+            if(section === 'payment') { updatePaymentSummaryGlobally(); initPaymentOptions(); }
+            if(section === 'orders') loadDemoOrders();
+            document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+            let activeBtn = Array.from(document.querySelectorAll('.sidebar-item')).find(btn => btn.innerText.toLowerCase().includes(section));
+            if(activeBtn) activeBtn.classList.add('active');
+        }
+        
+        function loadDemoOrders() {
+            document.getElementById('ordersList').innerHTML = `<div class="bg-white p-4 rounded-2xl shadow"><div><b>#EB1009</b> <span>₹2,450</span> <span class="text-green-600">Delivered</span></div><div class="text-sm text-gray-500">2 items • 28 Mar 2025</div></div><div class="bg-white p-4 rounded-2xl shadow mt-3"><div><b>#EB1012</b> <span>₹850</span> <span class="text-yellow-600">Processing</span></div></div>`;
+        }
+        
+        function logout() {
+            localStorage.removeItem('token'); localStorage.removeItem('cart'); localStorage.removeItem('eb_user_token');
+            showToast('Logged out', 'info'); setTimeout(()=> window.location.href='index.html', 800);
+        }
+        
+        function loadUserData() {
+            let biz = localStorage.getItem('businessName') || 'EarlyBird Store';
+            document.getElementById('navBusinessName').innerText = biz;
+            document.getElementById('sidebarBusinessName').innerText = biz;
+            document.getElementById('navAvatar').innerText = biz.charAt(0);
+            isFirstOrder = true;
+            document.getElementById('discountStatusBadge').innerText = "🎉 50% OFF Eligible";
+        }
+        
+        // event binding
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => document.getElementById('sidebar').classList.toggle('-translate-x-full'));
+        document.getElementById('userDropdownBtn')?.addEventListener('click', () => document.getElementById('userMenuPanel').classList.toggle('hidden'));
+        document.getElementById('productSearch')?.addEventListener('input', (e) => { currentSearch = e.target.value; filterAndDisplayProducts(); });
+        document.getElementById('categoryFilter')?.addEventListener('change', (e) => { currentCategory = e.target.value; filterAndDisplayProducts(); });
+        document.getElementById('sortBy')?.addEventListener('change', (e) => { currentSort = e.target.value; filterAndDisplayProducts(); });
+        
+        // Initialize
+        loadUserData();
+        loadEnhancedProducts();
+        updateCartUI();
+        showSection('overview');
+        window.showSection = showSection;
+        window.goToPaymentFromCart = goToPaymentFromCart;
+        window.placeOrder = placeOrder;
+        
+        // dummy chart for analytics
+        let ctx = document.getElementById('monthlyChart')?.getContext('2d');
+        if(ctx) new Chart(ctx, { type: 'bar', data: { labels: ['Jan','Feb','Mar'], datasets: [{ label: 'Spend', data: [5200, 8900, 14300], backgroundColor: '#F97316' }] } });
+    </script>
+</body>
+</html>

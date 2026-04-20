@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://localhost:8080/flyer.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EarlyBird – A5 Business Flyer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./EarlyBird – A5 Business Flyer_files/css2" rel="stylesheet">
+
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e8ecf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      padding: 40px 20px;
+    }
+
+    /* ── A5 canvas: 148 × 210 mm → 560 × 793 px at 96 dpi ── */
+    .flyer {
+      width: 560px;
+      min-height: 793px;
+      background: #0b1221;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.05);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ══════════════════════════════════
+       HEADER
+    ══════════════════════════════════ */
+    .header {
+      background: linear-gradient(145deg, #0d1b35 0%, #112047 55%, #0d1b35 100%);
+      padding: 32px 32px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative circles */
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(249,115,22,.25) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(99,102,241,.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      position: relative; z-index: 1;
+    }
+
+    .logo-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 8px 20px rgba(249,115,22,.5);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .brand-name span { color: #f97316; }
+
+    .brand-tagline {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .hero-text {
+      position: relative; z-index: 1;
+    }
+    .hero-text h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .hero-text h1 .highlight {
+      background: linear-gradient(90deg, #f97316, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-text p {
+      font-size: 13px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* BADGE */
+    .badge {
+      position: absolute;
+      top: 28px; right: 28px;
+      z-index: 2;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(249,115,22,.5);
+      line-height: 1.3;
+      letter-spacing: 0.3px;
+    }
+    .badge .big { font-size: 22px; display: block; line-height: 1; }
+
+    /* ══════════════════════════════════
+       DIVIDER STRIP
+    ══════════════════════════════════ */
+    .strip {
+      background: linear-gradient(90deg, #f97316 0%, #ef4444 50%, #f97316 100%);
+      padding: 9px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    .strip span {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .strip .dot { font-size: 8px; opacity: .7; }
+
+    /* ══════════════════════════════════
+       HOW IT WORKS
+    ══════════════════════════════════ */
+    .steps-section {
+      background: #111827;
+      padding: 22px 32px 18px;
+    }
+    .section-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #f97316;
+      margin-bottom: 12px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .step-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .step-num {
+      width: 26px; height: 26px;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 auto 8px;
+    }
+    .step-card h4 {
+      font-size: 10px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+    .step-card p {
+      font-size: 9px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* ══════════════════════════════════
+       BENEFITS
+    ══════════════════════════════════ */
+    .benefits-section {
+      background: #f8fafc;
+      padding: 22px 32px 20px;
+      flex: 1;
+    }
+    .benefits-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .benefits-title span { color: #f97316; }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .benefit-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+    .benefit-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .benefit-text h5 {
+      font-size: 10px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    .benefit-text p {
+      font-size: 9px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* ══════════════════════════════════
+       STATS STRIP
+    ══════════════════════════════════ */
+    .stats-strip {
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: #f97316;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 9px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 3px;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 32px;
+      background: rgba(255,255,255,.1);
+    }
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    .footer {
+      background: linear-gradient(145deg, #0d1b35, #112047);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid rgba(249,115,22,.2);
+    }
+    .cta-btn {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(249,115,22,.4);
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+    .footer-info {
+      text-align: right;
+    }
+    .footer-info .website {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f97316;
+      margin-bottom: 3px;
+    }
+    .footer-info .tagline {
+      font-size: 9px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+    .footer-info .copy {
+      font-size: 8px;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    /* ══════════════════════════════════
+       PRINT STYLES  (Ctrl+P to print)
+    ══════════════════════════════════ */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        margin: 0;
+      }
+      .flyer {
+        width: 148mm;
+        min-height: 210mm;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+      @page {
+        size: A5 portrait;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="flyer">
+
+    <!-- ── HEADER ── -->
+    <div class="header">
+      <div class="badge">
+        <span class="big">50%</span>
+        OFF<br>First Order!
+      </div>
+
+      <div class="logo-row">
+        <div class="logo-icon">🐦</div>
+        <div>
+          <div class="brand-name">Early<span>Bird</span></div>
+          <div class="brand-tagline">India's #1 eB2B Platform</div>
+        </div>
+      </div>
+
+      <div class="hero-text">
+        <h1>
+          First Consignment<br>
+          at <span class="highlight">Half the Price</span>
+        </h1>
+        <p>Zero Risk · Try Before You Commit · Direct from Manufacturers</p>
+      </div>
+    </div>
+
+    <!-- ── ORANGE STRIP ── -->
+    <div class="strip">
+      <span>Approach</span><span class="dot">●</span>
+      <span>Offer</span><span class="dot">●</span>
+      <span>Sell</span><span class="dot">●</span>
+      <span>Reorder &amp; Scale</span>
+    </div>
+
+    <!-- ── HOW IT WORKS ── -->
+    <div class="steps-section">
+      <div class="section-label">How It Works</div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Approach</h4>
+          <p>Connect with retail partners across India</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>First Order</h4>
+          <p>Get 50% off on your first consignment batch</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Sell</h4>
+          <p>Direct-to-customer retail success</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Reorder</h4>
+          <p>Scale up with wholesale restocks</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BENEFITS ── -->
+    <div class="benefits-section">
+      <div class="benefits-title">Why Choose <span>Early Bird?</span></div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🛡️</div>
+          <div class="benefit-text">
+            <h5>Zero Risk Entry</h5>
+            <p>First order at just 50% wholesale price. No financial burden to start.</p>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🚚</div>
+          <div class="benefit-text">
+            <h5>Fast Doorstep Delivery</h5>
+            <p>Efficient Pan-India logistics to every city and district.</p>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🏭</div>
+          <div class="benefit-text">
+            <h5>Direct from Manufacturers</h5>
+            <p>No middlemen—better margins and fresher stock for your shop.</p>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📊</div>
+          <div class="benefit-text">
+            <h5>Smart Digital Dashboard</h5>
+            <p>Track sales trends, spending &amp; inventory in real-time.</p>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✅</div>
+          <div class="benefit-text">
+            <h5>Quality Assured</h5>
+            <p>Every product passes the Early Bird Quality Check before shipping.</p>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🎧</div>
+          <div class="benefit-text">
+            <h5>24/7 Dedicated Support</h5>
+            <p>Expert assistance available around the clock for all queries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STATS ── -->
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Verified Retailers</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">Pan-India</div>
+        <div class="stat-label">Delivery Network</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Quality Assured</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Support</div>
+      </div>
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <div class="footer">
+      <div class="cta-btn">Register FREE Today! →</div>
+      <div class="footer-info">
+        <div class="website">www.earlybird.in</div>
+        <div class="tagline">Empowering Bharat's Retail Ecosystem<br>with Digital Supply Chain Solutions</div>
+        <div class="copy">© 2025 Early Bird · All rights reserved</div>
+      </div>
+    </div>
+
+  </div>
+
+
+</body></html>
