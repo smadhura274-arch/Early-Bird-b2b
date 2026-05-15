@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: early-bird
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_OPTIONS
+        value: --dns-result-order=ipv4first
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_URI_FALLBACK
+        sync: false
+      - key: JWT_SECRET
+        sync: false

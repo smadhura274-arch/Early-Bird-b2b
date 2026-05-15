@@ -22,4 +22,17 @@ Early Bird is a consignment-first B2B supply platform for small business owners 
 - Root start command: `npm start`
 - Required environment variables: `MONGODB_URI`, `JWT_SECRET`
 - Optional environment variables: `PORT`, `FRONTEND_PORT`, `MONGODB_URI_FALLBACK`
+
+## Render
+This repository includes a Render Blueprint in `render.yaml`.
+
+1. Push this repo to GitHub.
+2. In Render, choose **New > Blueprint** and connect the GitHub repo.
+3. Add the secret environment values when Render asks for them:
+   - `MONGODB_URI`
+   - `MONGODB_URI_FALLBACK` if your Atlas SRV connection has DNS trouble
+   - `JWT_SECRET`
+4. Deploy the `early-bird` web service.
+
+Render supplies `PORT` automatically, so do not hardcode it there.
 "# Early-Bird-b2b" 
